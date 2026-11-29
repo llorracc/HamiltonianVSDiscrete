@@ -17,9 +17,11 @@ Numerical Solution", and the handout's text behind its NumericalSolution switch.
 compared, as one text with the rest.
 
 It compares the title, the wording (headings, equations, footnotes, figure captions),
+tables (the chapter's {list-table} against the handout's table float: caption, rows, cells and
+where the header rows end, the cells' words compared like the rest),
 margin notes (the chapter's margin blocks against the handout's \\marginFootnote notes, which
 print as footnotes, paired by their words so that a note on one side only is one difference),
-equation labels, citations, external links, the
+equation and table labels, citations, external links, the
 figure files, and the symbols the macros render. It ignores macro names that render the
 same, quotation marks and emphasis, and does not compare the bibliography's entries.
 
@@ -218,8 +220,62 @@ def strip_label(x):
     return re.sub(r'^(?:eq|fig):(?:RCK-)?', '', x)
 
 
+def table_marks(caption, rows, header_rows):
+    """A table as words and marks for the word comparison: its caption, each row and its cells, and where
+    the header rows end. Both sides' tables become this, so a table differs only where its words or shape do."""
+    out = ' TABLE ' + caption
+    for i, row in enumerate(rows):
+        if i == header_rows:
+            out += ' ENDHEAD '
+        out += ' ROW ' + ''.join(' CELL ' + cell for cell in row)
+    return out + ' ENDTABLE '
+
+
+def handout_tables(t):
+    """The handout's table floats as table_marks. Rows end at \\\\ and cells at &; the header rows are
+    those before \\midrule (book #164: a {list-table} is a table float with booktabs rules here)."""
+    def rows_of(s):
+        s = re.sub(r'\\(?:toprule|midrule|bottomrule)\b', '', s)
+        return [[cell.strip() for cell in re.split(r'(?<!\\)&', row)] for row in re.split(r'\\\\', s) if row.strip()]
+
+    def one(m):
+        body, caption = m[1], ''
+        c = re.search(r'\\caption\{', body)
+        if c:
+            caption = body[c.end():matching_brace(body, c.end() - 1)]
+        tabular = re.search(r'\\begin\{tabular\}\{[^}]*\}(.*?)\\end\{tabular\}', body, re.S)[1]
+        head, rule, rest = tabular.partition('\\midrule')
+        head_rows, body_rows = (rows_of(head), rows_of(rest)) if rule else ([], rows_of(tabular))
+        return table_marks(caption, head_rows + body_rows, len(head_rows))
+
+    return re.sub(r'\\begin\{table\}(?:\[[^\]]*\])?(.*?)\\end\{table\}', one, t, flags=re.S)
+
+
+def book_tables(b):
+    """The chapter's {list-table} blocks as table_marks: a line '*   -' starts a row and its first cell,
+    each '    -' line starts another cell, and :header-rows: says how many rows are the header."""
+    def one(m):
+        caption, body = m[1].strip(), m[2]
+        header = re.search(r'^:header-rows:\s*(\d+)', body, re.M)
+        rows = []
+        for line in body.split('\n'):
+            if not line.strip() or re.match(r'^:[\w-]+:', line):
+                continue  # a blank line or an option
+            row, cell = re.match(r'^\*\s+-(?:\s+(.*))?$', line), re.match(r'^\s+-(?:\s+(.*))?$', line)
+            if row:
+                rows.append([row[1] or ''])
+            elif cell and rows:
+                rows[-1].append(cell[1] or '')
+            elif rows:
+                rows[-1][-1] += ' ' + line.strip()  # a cell's continuation line
+        return table_marks(caption, rows, int(header[1]) if header else 0)
+
+    return re.sub(r'^:::\{list-table\}([^\n]*)\n(.*?)^:::$', one, b, flags=re.M | re.S)
+
+
 def handout_words(t):
     t = re.sub(COMMENT, '', t, flags=re.M)
+    t = handout_tables(t)
     t = re.sub(r'\\(begin|end)\{itemize\}|\\item\b', '', t)
     t = re.sub(r'\\label\{[^}]*\}', '', t)
     t = re.sub(r'\\eqref\{([^}]*)\}', lambda m: 'EQ' + strip_label(m[1]), t)
@@ -264,6 +320,7 @@ def book_math(s, raw_used):
 
 def book_words(b, raw_used):
     """A page's words, already rewritten into the handout's macro names."""
+    b = book_tables(b)
     b = re.sub(r'^- ', '', b, flags=re.M)  # list items, which the handout writes as \item
     footnotes = {}
 
@@ -359,6 +416,10 @@ def compare_marks(plain, md, problems, links_used):
         problems.append(f'Equation label only in the book: {x}')
     for x in sorted(h_labels - b_labels):
         problems.append(f'Equation label only in the handout: {x}')
+    h_tables = set(re.findall(r'\\label\{(tab:[^}]*)\}', plain))
+    b_tables = set(re.findall(r'^\s*:name:\s*(tab:\S+)', md, re.M))
+    for x in sorted(b_tables ^ h_tables):
+        problems.append(f'Table label only in the {"book" if x in b_tables else "handout"}: {x}')
 
     h_cites = {k.strip() for g in re.findall(r'\\cite[tp]?\{([^}]*)\}', plain) for k in g.split(',')}
     b_cites = {k.strip() for g in re.findall(r'\{cite:[tp]\}`([^`]*)`', md) for k in g.split(',')}
@@ -372,8 +433,8 @@ def compare_marks(plain, md, problems, links_used):
         # LaTeX escapes % and # in \href; either side may percent-encode a character such as an en dash
         h_links.setdefault(text, []).append(urllib.parse.unquote(url.replace('\\%', '%').replace('\\#', '#')))
     b_links = {}
-    # the chapter's own targets: equation labels, and (label)= lines before headings
-    own = set(re.findall(r'^\s*:label:\s*(\S+)', md, re.M)) | set(re.findall(r'^\(([^()\s]+)\)=$', md, re.M))
+    # the chapter's own targets: equation labels, table and figure names, and (label)= lines before headings
+    own = set(re.findall(r'^\s*:(?:label|name):\s*(\S+)', md, re.M)) | set(re.findall(r'^\(([^()\s]+)\)=$', md, re.M))
     for text, url in re.findall(r'\[([^\]]*)\]\(((?:\\.|[^)\\])*)\)', md):
         url = urllib.parse.unquote(re.sub(r'\\([()])', r'\1', url))
         if url.startswith('#'):

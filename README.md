@@ -11,6 +11,7 @@ its discrete-time Bellman counterpart.
 - **Build:** `latexmk` (the `latexmkrc` points TeX at the vendored registry in `@resources/`).
 - **Check against the book:** `./check-book-sync.py` (the book's main on GitHub), or
   `./check-book-sync.py --book-git <clone> --ref <commit>` for an unpushed book commit. It compares the words,
+  the tables (a `{list-table}` in the book is a table float with booktabs rules here, compared cell by cell),
   the notes (a `\marginFootnote` here is a margin note in the book), the links and the printed symbols, and
   checks rule D: every object written with its macro.
 - `@local/HamiltonianVSDiscrete.sty` defines no notation, only `\marginFootnote`. Since cb37545 (registry v14.1.0)

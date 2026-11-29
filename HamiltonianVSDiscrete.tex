@@ -9,6 +9,7 @@
 \usepackage{@local/\texname}             % macros specific to this handout
 \usepackage{econark-bibfilesfind}        % Package to find valid bibfiles
 \bibfilesfind{\texname}                  % find them
+\usepackage{booktabs}                    % the summary table's rules
 \usepackage{hyperref}                    % allow hyperlinks
 \usepackage{econark-make4ht}             % link colors and pdf-or-web settings
 
@@ -168,20 +169,24 @@ Benjamin Moll's \href{https://benjaminmoll.com/wp-content/uploads/2019/07/Lectur
 
 \section{Summary}
 
-Each condition of the continuous-time solution, beside its discrete-time counterpart (consumption growth for CRRA utility):
+\hyperref[tab:HVD-Summary]{The summary table} sets each condition of the continuous-time solution beside its discrete-time counterpart (consumption growth for CRRA utility).
 
-\begin{equation*}
-\begin{array}{lll}
-  & \text{continuous time} & \text{discrete time}
-\\ \text{value} & \discRte\VFuncCts(\kNrm) & \VFunc(\mNrm_{t})=\max_{\cNrm_{t}}\{\uFunc(\cNrm_{t})
-\\ & \quad {}=\max_{\cNrm}\Ham(\kNrm,\cNrm,\VFuncCts'(\kNrm)) & \quad {}+\DiscFac\VFunc(\mNrm_{t+1})\}
-\\ \text{consumption} & \uFunc^{\prime}(\cNrm)=\vk=\VFuncCts'(\kNrm) & \uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})
-\\ \text{marginal value} & \dot{\vk}/\vk=\discRte-(\rfree-\PopnGroRte) & \VFunc^{\prime}(\mNrm_{t})=\DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})
-\\ \text{resources} & \dot{\kNrm}=\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm & \kNrm_{t+1}=(\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)
-\\ \text{transversality} & \lim_{t\rightarrow\infty}e^{-\discRte t}\vk\kNrm=0 & \lim_{t\rightarrow\infty}\DiscFac^{t}\uFunc^{\prime}(\cNrm_{t})\kNrm_{t}=0
-\\ \text{consumption growth} & \dot{\cNrm}/\cNrm=\CRRA^{-1}(\rfree-\PopnGroRte-\discRte) & \cNrm_{t+1}/\cNrm_{t}=(\DiscFac\Rfree_{t+1})^{1/\CRRA}
-\end{array}
-\end{equation*}
+% The book's {list-table}, with :header-rows: 1; check-book-sync.py compares it cell by cell.
+\begin{table}[htbp]
+  \centering
+  \caption{The continuous-time conditions beside their discrete-time counterparts}\label{tab:HVD-Summary}
+  \begin{tabular}{lll}
+    \toprule
+    & Continuous time & Discrete time \\
+    \midrule
+    Consumption & $\uFunc^{\prime}(\cNrm)=\vk=\VFuncCts'(\kNrm)$ & $\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})$ \\
+    Euler equation & $\dot{\vk}/\vk=\discRte-(\rfree-\PopnGroRte)$ & $\VFunc^{\prime}(\mNrm_{t})=\DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})$ \\
+    Resources & $\dot{\kNrm}=\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm$ & $\kNrm_{t+1}=(\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)$ \\
+    Transversality & $\lim_{t\rightarrow\infty}e^{-\discRte t}\vk\kNrm=0$ & $\lim_{t\rightarrow\infty}\DiscFac^{t}\uFunc^{\prime}(\cNrm_{t})\kNrm_{t}=0$ \\
+    Consumption growth & $\dot{\cNrm}/\cNrm=\CRRA^{-1}(\rfree-\PopnGroRte-\discRte)$ & $\cNrm_{t+1}/\cNrm_{t}=(\DiscFac\Rfree_{t+1})^{1/\CRRA}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \bibliographystyle{econark}
 \bibliography{\bibfilesfound}
