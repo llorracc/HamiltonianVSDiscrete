@@ -100,7 +100,6 @@ RAW_ALLOWED = [
     (r'J(?![A-Za-z])', 'the number of periods in a year, a count'),
     (r's(?![A-Za-z])', 'the index of a product over dates'),
     (r'\\tau(?![A-Za-z])', 'the variable of integration over dates'),
-    (r'\\Delta(?![A-Za-z])', 'the difference operator'),
 ]
 
 # Letters the page still writes raw, where the handout writes the macro that prints the same letter

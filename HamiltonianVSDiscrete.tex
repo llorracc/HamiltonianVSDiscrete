@@ -66,21 +66,18 @@ The current-value Hamiltonian is
 where $\kNrm$ is the state variable, $\cNrm$ is the control variable, and
 $\vk$ is the costate variable.
 
-$\vk$ is the continuous-time equivalent of a Lagrange
-multiplier, so its value should be equivalent to the value of relaxing
-the corresponding constraint by an infinitesimal amount. But the
-constraint in question is the capital-accumulation constraint. Thus
-$\vk$ should be equal to the value of having a tiny bit more
-capital, $\frac{\VFuncCts(\kNrm+\Delta \kNrm)-\VFuncCts(\kNrm)}{\Delta \kNrm}$. In other words,
-you can think of $\vk=\VFuncCts'(\kNrm)$.
-
 The condition for optimal consumption is
-\begin{equation}\begin{gathered}\begin{aligned}
-        \frac{\partial \Ham}{\partial \cNrm} & =  0  \\
-        \uFunc^{\prime}(\cNrm) & =  \vk
-\\  \uFunc^{\prime}(\cNrm) & =  \VFuncCts'(\kNrm) . \label{eq:uceqvk}
-\end{aligned}\end{gathered}\end{equation}
-This is the counterpart of the discrete-time \hyperref[eq:HVD-discFOC]{first-order condition}, $\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})$, so the intuition for why the marginal utility of consumption should equal the marginal value of extra resources carries over to it.\marginFootnote{In discrete time the identity holds for market resources $\mNrm_{t}$; as the period shrinks, the output produced within it vanishes and $\mNrm_{t}$ becomes $\kNrm_{t}$, so in continuous time capital is the right measure.}
+\begin{equation*}
+  \frac{\partial \Ham}{\partial \cNrm} = 0 ,
+\end{equation*}
+that is,
+\begin{equation}
+  \uFunc^{\prime}(\cNrm) = \vk = \VFuncCts'(\kNrm) . \label{eq:uceqvk}
+\end{equation}
+
+Since $\vk$ is the Lagrange multiplier on the budget constraint for capital accumulation, it reveals the value of having one more unit of capital.
+
+The equality $\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)$ is the counterpart of the discrete-time \hyperref[eq:HVD-discFOC]{first-order condition}, $\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})$, so the intuition for why the marginal utility of consumption should equal the marginal value of extra resources carries over to it.\marginFootnote{In discrete time the identity holds for market resources $\mNrm_{t}$; as the period shrinks, the output produced within it vanishes and $\mNrm_{t}$ becomes $\kNrm_{t}$, so in continuous time capital is the right measure.}
 
 The costate equation is
 \begin{equation}\begin{gathered}\begin{aligned}
