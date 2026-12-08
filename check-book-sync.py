@@ -75,6 +75,7 @@ ACCEPTED_TEXT = [
 # The book's links to labels in other chapters, and the address the handout gives each.
 CROSS_CHAPTER = {
     '#eq:RCK-maxprob': 'https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/#eq-rck-maxprob',
+    '#sec:RamseyCassKoopmans': 'https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/',  # the page's title
 }
 
 # The page has no notebook beside it.

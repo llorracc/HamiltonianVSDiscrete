@@ -79,9 +79,10 @@ Since $\vk$ is the Lagrange multiplier on the budget constraint for capital accu
 
 The equality $\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)$ is the counterpart of the discrete-time \hyperref[eq:HVD-discFOC]{first-order condition}, $\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})$, so the intuition for why the marginal utility of consumption should equal the marginal value of extra resources carries over to it.\marginFootnote{In discrete time the identity holds for market resources $\mNrm_{t}$; as the period shrinks, the output produced within it vanishes and $\mNrm_{t}$ becomes $\kNrm_{t}$, so in continuous time capital is the right measure.}
 
-The costate equation is
+The costate equation says how the value of a unit of capital changes over time: its rate of change is the discount rate times the costate, less the derivative of the Hamiltonian with respect to the state variable. Capital appears in the Hamiltonian only in the accumulation term, so $\partial\Ham/\partial\kNrm = \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))$, and the costate equation is
 \begin{equation}\begin{gathered}\begin{aligned}
-        \dot{\vk} & =  \discRte\vk - \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))
+        \dot{\vk} & =  \discRte\vk - \partial\Ham/\partial\kNrm
+\\      & =  \discRte\vk - \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))
 \\      \dot{\vk}/\vk & =  \discRte-(\rfree-\PopnGroRte) . \label{eq:lamgrow}
 \end{aligned}\end{gathered}\end{equation}
 
@@ -90,6 +91,37 @@ The accumulation equation for capital must also hold,
   \dot{\kNrm} = \fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm, \label{eq:accum}
 \end{equation}
 the continuous-time counterpart of the \hyperref[eq:HVD-bellman]{discrete-time accumulation equation}, which we have previously called the Dynamic Budget Constraint.
+
+\section{Where the Costate Equation Comes From}\label{sec:HVD-CostateSource}
+
+The costate equation is a first-order condition, as the condition for optimal consumption is: it is the condition for the best amount of capital to hold at each date. To see this, attach a multiplier to the accumulation equation at each date, and write it $\vk e^{-\discRte t}$, so that $\vk$ is measured in utility at date $t$. The planner then maximizes
+\begin{equation}\begin{gathered}\begin{aligned}
+        & \int_{0}^{\infty} \left(\uFunc(\cNrm) + \vk(\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm - \dot{\kNrm})\right) e^{-\discRte t}\,dt
+\\      & \qquad =  \int_{0}^{\infty} \left(\Ham(\kNrm,\cNrm,\vk) - \vk\dot{\kNrm}\right) e^{-\discRte t}\,dt ,
+\end{aligned}\end{gathered}\label{eq:HVD-multiplierObjective}\end{equation}
+which equals the objective on any path that satisfies the accumulation equation. The term in $\dot{\kNrm}$ is in the way, because capital's rate of change cannot be chosen apart from its level. Integrating that term by parts moves the time derivative from capital to the multiplier:
+\begin{equation*}
+  -\int_{0}^{\infty} \vk\dot{\kNrm}\, e^{-\discRte t}\,dt = \vk(0)\kNrm(0) - \lim_{t \rightarrow \infty} e^{-\discRte t}\vk\kNrm + \int_{0}^{\infty} (\dot{\vk}-\discRte\vk)\kNrm\, e^{-\discRte t}\,dt .
+\end{equation*}
+So the planner maximizes
+\begin{equation}
+  \int_{0}^{\infty} \left(\Ham(\kNrm,\cNrm,\vk) + (\dot{\vk}-\discRte\vk)\kNrm\right) e^{-\discRte t}\,dt + \vk(0)\kNrm(0) - \lim_{t \rightarrow \infty} e^{-\discRte t}\vk\kNrm , \label{eq:HVD-multiplierByParts}
+\end{equation}
+in which consumption and capital can be chosen date by date. The first-order condition for $\cNrm$ is $\partial\Ham/\partial\cNrm = 0$, \hyperref[eq:uceqvk]{the condition for optimal consumption}. The first-order condition for $\kNrm$ is
+\begin{equation}
+  \partial\Ham/\partial\kNrm + \dot{\vk} - \discRte\vk = 0 , \label{eq:HVD-costateFOC}
+\end{equation}
+which is \hyperref[eq:lamgrow]{the costate equation}. The limit term is the source of \hyperref[eq:HVD-TVC]{the transversality condition}. These steps show why the conditions take the form they do; \citet{acemogluGrowth}, chapter 7, proves that an optimal path satisfies them.
+
+Rearranged, the costate equation prices capital as an asset:
+\begin{equation}
+  \discRte\vk = \partial\Ham/\partial\kNrm + \dot{\vk} = \vk(\rfree-\PopnGroRte) + \dot{\vk} . \label{eq:HVD-costateAsset}
+\end{equation}
+A unit of capital is worth $\vk$, in utility. Holding it pays a dividend, $\vk(\rfree-\PopnGroRte)$, which is capital's return per person valued in utility, and a capital gain, $\dot{\vk}$. Along an optimal path the two add up to the return the planner requires on anything valued in utility, $\discRte\vk$. If they came to more, saving more would raise the objective; if less, consuming more would. So when capital's return per person exceeds the time preference rate, $\rfree-\PopnGroRte > \discRte$, the dividend more than pays the required return, and the price must be falling: $\dot{\vk} < 0$. Since $\vk = \uFunc^{\prime}(\cNrm)$, marginal utility is falling, so consumption is rising.
+
+The same steps work for any problem with one state variable and one control. The Hamiltonian is the payoff plus the costate times the right-hand side of the accumulation equation; the control maximizes it; and the costate satisfies $\dot{\vk} = \discRte\vk - \partial\Ham/\partial\kNrm$, with the problem's own discount rate in place of $\discRte$. \href{https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/}{The RCK chapter} applies them to the model with productivity growth.
+
+The next two derivations reach the costate equation by other routes: as the limit of the discrete-time Euler equation, and, from \hyperref[eq:HVD-hjb]{the HJB equation}, by the envelope theorem.
 
 \section{The Costate Equation as a Limit}
 
@@ -119,9 +151,9 @@ The left side is the change in $\lnat \VFunc^{\prime}$ over one period, expresse
 \section{The Transversality Condition}
 
 Finally, the transversality condition is
-\begin{equation*}
-  \lim_{t \rightarrow \infty} e^{-\discRte t} \vk \kNrm = 0
-\end{equation*}
+\begin{equation}
+  \lim_{t \rightarrow \infty} e^{-\discRte t} \vk \kNrm = 0 \label{eq:HVD-TVC}
+\end{equation}
 and its discrete-time counterpart is
 \begin{equation}
   \lim_{t \rightarrow \infty} \DiscFac^{t} \uFunc^{\prime}(\cNrm_{t}) \kNrm_{t} = 0. \label{eq:HVD-discTVC}
