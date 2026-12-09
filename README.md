@@ -1,8 +1,9 @@
 # Ramsey Growth in Discrete and Continuous Time
 
-A handout for JHU Econ 180.603 (Intertemporal Choice): it solves a continuous-time version of the
-Ramsey/Cass-Koopmans model, without productivity growth, with the Hamiltonian, and maps each condition to
-its discrete-time Bellman counterpart.
+A handout for JHU Econ 180.603 (Intertemporal Choice): it shows, for the Ramsey/Cass-Koopmans model without
+productivity growth, that the conditions of the Hamiltonian method in continuous time are the conditions of
+the discrete-time Bellman approach with the period shrunk to an instant, and it ends with the
+Hamilton-Jacobi-Bellman equation.
 
 - **The source is the book's page,** [Ramsey Growth in Discrete and Continuous Time](https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/)
   (`content/appendices/mathematical/HamiltonianVSDiscrete.md` in

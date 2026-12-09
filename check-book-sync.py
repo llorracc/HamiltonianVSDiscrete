@@ -12,10 +12,6 @@ This script only reports; it changes nothing. Adapted from llorracc/PerfForesigh
     ./check-book-sync.py --book-git DIR   read the book at --ref from a local clone (git show)
     ./check-book-sync.py --book-dir DIR   read the book from a local checkout's working tree
 
-The numerical appendix is still inside both documents: the chapter's section "Appendix:
-Numerical Solution", and the handout's text behind its NumericalSolution switch. Both are
-compared, as one text with the rest.
-
 It compares the title, the wording (headings, equations, footnotes, figure captions),
 tables (the chapter's {list-table} against the handout's table float: caption, rows, cells and
 where the header rows end, the cells' words compared like the rest),
@@ -52,7 +48,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = 'https://raw.githubusercontent.com/intertemporal-choice/intertemporal-choice.github.io/{ref}/{path}'
 # The chapter's path, newest first: book PR #83 (0d30dd3) moved it into a folder of its own.
 CHAPTERS = ('content/appendices/mathematical/HamiltonianVSDiscrete.md',)
-START = 'derives the optimality conditions'  # the first words of the shared text
+START = 'shows that the conditions'  # the first words of the shared text
 END = '\\bibliographystyle'  # the handout's text runs to its bibliography; it has no appendix
 REGISTRY = '@resources/notation/econark-math.yml'
 LOCAL_STY = os.path.join('@local', 'HamiltonianVSDiscrete.sty')
@@ -69,13 +65,16 @@ ACCEPTED_REWRITES = []
 
 # (the handout's words just before it, handout words, book words, why accepted)
 ACCEPTED_TEXT = [
-    ('per - period factors the', 'J th', 'Jth', 'the same text; the two sides tokenize "$J$th" differently'),
+    ('/ J . In each', 'J th', 'Jth', 'the same text; the two sides tokenize "$J$th" differently'),
 ]
 
 # The book's links to labels in other chapters, and the address the handout gives each.
 CROSS_CHAPTER = {
-    '#eq:RCK-maxprob': 'https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/#eq-rck-maxprob',
     '#sec:RamseyCassKoopmans': 'https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/',  # the page's title
+    '#sec:Envelope': 'https://intertemporal-choice.github.io/content/consumption/envelope/',  # the page's title
+    '#sec:qModel': 'https://intertemporal-choice.github.io/content/investment/qmodel/',  # the page's title
+    '#eq:PFCRRA-cgrow': 'https://intertemporal-choice.github.io/content/consumption/perfforesightcrra/#eq-pfcrra-cgrow',
+    '#eq:PFCRRA-maxprob': 'https://intertemporal-choice.github.io/content/consumption/perfforesightcrra/#eq-pfcrra-maxprob',
 }
 
 # The page has no notebook beside it.
@@ -97,7 +96,6 @@ RAW_ALLOWED = [
     (r't(?![A-Za-z])', 'the date'),
     (r'e(?=\s*\^)', "Euler's e"),
     (r'd(?=\s*(?:\^\{?\d\}?\s*)?(?:[A-Za-z]|\\[A-Za-z]))', 'the differential, as in dt or d^{2}c'),
-    (r'd(?=\s*/\s*dt)', 'the derivative d/dt'),
     (r'J(?![A-Za-z])', 'the number of periods in a year, a count'),
     (r's(?![A-Za-z])', 'the index of a product over dates'),
     (r'\\tau(?![A-Za-z])', 'the variable of integration over dates'),
@@ -582,7 +580,7 @@ def main():
     used, raw_used = {}, {}
     compare_title(tex, md, problems)
 
-    # The handout's text: the body from START to the bibliography, then the numerical appendix.
+    # The handout's text: the body from START to the bibliography.
     hand_text, hand_margins = take_margins(between(tex, START, END))
     book_text, book_margins = take_book_margins(book_rewrite(md[md.index(START):], used))
     matched = compare_words(handout_words(hand_text), book_words(book_text, raw_used), ACCEPTED_TEXT, problems)
