@@ -29,14 +29,14 @@ This handout shows that the conditions of the Hamiltonian method, which the grow
 
 \section{The Problem, in Discrete and Continuous Time}
 
-An economy produces output per person $\fFunc(\kNrm)$ from capital per person $\kNrm$. A social planner chooses consumption per person, $\cNrm$, at every date from the present moment (date 0) into the infinite future, to maximize the discounted sum of the utility it yields, $\uFunc(\cNrm)$. Output that is not consumed adds to capital. Depreciation, at rate $\deprRte$, and population growth, at rate $\PopnGroRte$, which spreads capital over more people, reduce capital per person.\marginFootnote{The population growth rate is written $\PopnGroRte$: $\PopnGroFac$ is the population's growth factor and $\lnat$ is the natural log, so $\PopnGroRte = \log \PopnGroFac$. In discrete time, where the population grows by the factor $\PopnGroFac$ a year, $\PopnGroRte$ stands for the net rate $\PopnGroFac-1$, which it approximates when growth is slow.}
+An economy produces output per person $\prodFunc(\kNrm)$ from capital per person $\kNrm$. A social planner chooses consumption per person, $\cNrm$, at every date from the present moment (date 0) into the infinite future, to maximize the discounted sum of the utility it yields, $\uFunc(\cNrm)$. Output that is not consumed adds to capital. Depreciation, at rate $\deprRte$, and population growth, at rate $\PopnGroRte$, which spreads capital over more people, reduce capital per person.\marginFootnote{The population growth rate is written $\PopnGroRte$: $\PopnGroFac$ is the population's growth factor and $\lnat$ is the natural log, so $\PopnGroRte = \log \PopnGroFac$. In discrete time, where the population grows by the factor $\PopnGroFac$ a year, $\PopnGroRte$ stands for the net rate $\PopnGroFac-1$, which it approximates when growth is slow.}
 
-In discrete time, measure the state at the start of period $t$ by market resources, $\mNrm_{t} = \fFunc(\kNrm_{t}) + (1-\deprRte)\kNrm_{t}$: the period's output plus the capital left after depreciation. What is not consumed becomes the next period's capital, shared among a population larger by the factor $1+\PopnGroRte$; earlier chapters called such an accumulation equation the Dynamic Budget Constraint. With discount factor $\DiscFac$ the planner maximizes $\sum_{t=0}^{\infty}\DiscFac^{t}\uFunc(\cNrm_{t})$, so the value function $\VFunc(\mNrm_{t})$ satisfies the Bellman equation:
+In discrete time, measure the state at the start of period $t$ by market resources, $\mNrm_{t} = \prodFunc(\kNrm_{t}) + (1-\deprRte)\kNrm_{t}$: the period's output plus the capital left after depreciation. What is not consumed becomes the next period's capital, shared among a population larger by the factor $1+\PopnGroRte$; earlier chapters called such an accumulation equation the Dynamic Budget Constraint. With discount factor $\DiscFac$ the planner maximizes $\sum_{t=0}^{\infty}\DiscFac^{t}\uFunc(\cNrm_{t})$, so the value function $\VFunc(\mNrm_{t})$ satisfies the Bellman equation:
 \begin{equation}\begin{gathered}\begin{aligned}
         \kNrm_{t+1} & =  (\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)
 \\      \VFunc(\mNrm_{t}) & =  \max_{\cNrm_{t}} \{\uFunc(\cNrm_{t}) + \DiscFac \VFunc(\mNrm_{t+1})\} .
 \end{aligned}\end{gathered}\label{eq:HVD-bellman}\end{equation}
-A unit of resources not consumed in period $t$ adds $\Rfree_{t+1} \equiv (1+\fFunc^{\prime}(\kNrm_{t+1})-\deprRte)/(1+\PopnGroRte)$ to $\mNrm_{t+1}$: the gross return, per person, on saving. So, as in the consumer's problem, the first-order condition, $\uFunc^{\prime}(\cNrm_{t}) = \DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})$, and \href{https://intertemporal-choice.github.io/content/consumption/envelope/}{the envelope theorem} give the condition for optimal consumption and the Euler equation:
+A unit of resources not consumed in period $t$ adds $\Rfree_{t+1} \equiv (1+\prodFunc^{\prime}(\kNrm_{t+1})-\deprRte)/(1+\PopnGroRte)$ to $\mNrm_{t+1}$: the gross return, per person, on saving. So, as in the consumer's problem, the first-order condition, $\uFunc^{\prime}(\cNrm_{t}) = \DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})$, and \href{https://intertemporal-choice.github.io/content/consumption/envelope/}{the envelope theorem} give the condition for optimal consumption and the Euler equation:
 \begin{equation}\begin{gathered}\begin{aligned}
         \uFunc^{\prime}(\cNrm_{t}) & =  \VFunc^{\prime}(\mNrm_{t})
 \\      \VFunc^{\prime}(\mNrm_{t}) & =  \DiscFac \Rfree_{t+1} \VFunc^{\prime}(\mNrm_{t+1}) .
@@ -48,24 +48,24 @@ In continuous time, the planner chooses the path of consumption that solves
 \end{equation}
 subject to the accumulation equation
 \begin{equation}
-  \dot{\kNrm} = \fFunc(\kNrm) - \cNrm - (\PopnGroRte+\deprRte)\kNrm , \label{eq:accum}
+  \dot{\kNrm} = \prodFunc(\kNrm) - \cNrm - (\PopnGroRte+\deprRte)\kNrm , \label{eq:accum}
 \end{equation}
-with capital at date 0, $\kNrm(0)$, given and $\kNrm > 0$ at every date. A dot marks a derivative with respect to time, $\discRte$ is the time preference rate, and every variable is a function of time whose argument $t$ is omitted. Time is measured in years, so each rate is an annual rate. Write $\rfree \equiv \fFunc^{\prime}(\kNrm)-\deprRte$ for the net return on capital, so that $\rfree-\PopnGroRte$ is its return per person, net of the dilution that population growth brings.
+with capital at date 0, $\kNrm(0)$, given and $\kNrm > 0$ at every date. A dot marks a derivative with respect to time, $\discRte$ is the time preference rate, and every variable is a function of time whose argument $t$ is omitted. Time is measured in years, so each rate is an annual rate. Write $\rfree \equiv \prodFunc^{\prime}(\kNrm)-\deprRte$ for the net return on capital, so that $\rfree-\PopnGroRte$ is its return per person, net of the dilution that population growth brings.
 
 This is the discrete-time problem with the period shrunk to an instant. To see it, divide the year into $J$ periods, and measure output, consumption and utility as flows per year, as the continuous-time problem does. A period's flows, depreciation, population growth and discounting are then $1/J$ of a year's, and the discrete-time problem is
 \begin{equation}\begin{gathered}\begin{aligned}
-        \mNrm_{t} & =  \fFunc(\kNrm_{t})/J + (1-\deprRte/J)\kNrm_{t} , \qquad \kNrm_{t+1} = (\mNrm_{t}-\cNrm_{t}/J)/(1+\PopnGroRte/J)
+        \mNrm_{t} & =  \prodFunc(\kNrm_{t})/J + (1-\deprRte/J)\kNrm_{t} , \qquad \kNrm_{t+1} = (\mNrm_{t}-\cNrm_{t}/J)/(1+\PopnGroRte/J)
 \\      \VFunc(\mNrm_{t}) & =  \max_{\cNrm_{t}} \{\uFunc(\cNrm_{t})/J + \DiscFac \VFunc(\mNrm_{t+1})\} , \qquad \DiscFac = e^{-\discRte/J} ,
 \end{aligned}\end{gathered}\label{eq:HVD-bellmanJ}\end{equation}
 which is the problem as first stated when $J = 1$. Period $t$ begins at date $t/J$, so $\DiscFac^{t} = e^{-\discRte t/J}$ is the continuous-time objective's discount factor at that date, and the planner's objective, $\sum_{t=0}^{\infty}\DiscFac^{t}\uFunc(\cNrm_{t})/J$, becomes the integral as $J \rightarrow \infty$. Substituting for $\mNrm_{t}$ in the equation for $\kNrm_{t+1}$ gives
 \begin{equation*}
-  J(\kNrm_{t+1}-\kNrm_{t}) = (\fFunc(\kNrm_{t})-\cNrm_{t}-(\PopnGroRte+\deprRte)\kNrm_{t})/(1+\PopnGroRte/J) ,
+  J(\kNrm_{t+1}-\kNrm_{t}) = (\prodFunc(\kNrm_{t})-\cNrm_{t}-(\PopnGroRte+\deprRte)\kNrm_{t})/(1+\PopnGroRte/J) ,
 \end{equation*}
 whose left side, the change in capital at an annual rate, becomes $\dot{\kNrm}$, and whose divisor becomes 1: the continuous-time accumulation equation.
 
 \section{The Conditions as the Period Shrinks}\label{sec:HVD-CostateLimit}
 
-With $J$ periods in the year, $1/J$ cancels from the first-order condition of \hyperref[eq:HVD-bellmanJ]{the Bellman equation}, so the two discrete-time conditions keep their form, with $\Rfree_{t+1} = (1+\rfree/J)/(1+\PopnGroRte/J)$, where $\rfree$ is the net return on next period's capital, $\fFunc^{\prime}(\kNrm_{t+1})-\deprRte$. As $J \rightarrow \infty$, what is produced and what depreciates within a period vanish, so $\mNrm_{t}$ becomes $\kNrm$, and the value function becomes a function of capital, $\VFuncCts(\kNrm)$: a curly V, to parallel the roman V of the discrete-time value function. The condition for optimal consumption becomes $\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)$: the marginal utility of consumption equals the marginal value of capital. Call that value $\vk \equiv \VFuncCts'(\kNrm)$, as in \href{https://intertemporal-choice.github.io/content/investment/qmodel/}{the Abel-Hayashi model of investment}, where $\vk$ was the value to a firm of one more unit of capital.
+With $J$ periods in the year, $1/J$ cancels from the first-order condition of \hyperref[eq:HVD-bellmanJ]{the Bellman equation}, so the two discrete-time conditions keep their form, with $\Rfree_{t+1} = (1+\rfree/J)/(1+\PopnGroRte/J)$, where $\rfree$ is the net return on next period's capital, $\prodFunc^{\prime}(\kNrm_{t+1})-\deprRte$. As $J \rightarrow \infty$, what is produced and what depreciates within a period vanish, so $\mNrm_{t}$ becomes $\kNrm$, and the value function becomes a function of capital, $\VFuncCts(\kNrm)$: a curly V, to parallel the roman V of the discrete-time value function. The condition for optimal consumption becomes $\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)$: the marginal utility of consumption equals the marginal value of capital. Call that value $\vk \equiv \VFuncCts'(\kNrm)$, as in \href{https://intertemporal-choice.github.io/content/investment/qmodel/}{the Abel-Hayashi model of investment}, where $\vk$ was the value to a firm of one more unit of capital.
 
 The Euler equation says how $\vk$ changes over time. Rearranged, it says that the marginal value of resources grows by the factor $1/(\DiscFac\Rfree_{t+1})$ from one period to the next: it falls when the return on saving outweighs impatience, $\DiscFac\Rfree_{t+1} > 1$. Since $\DiscFac = e^{-\discRte/J}$ and $\Rfree_{t+1} \approx e^{(\rfree-\PopnGroRte)/J}$,
 \begin{equation}
@@ -77,7 +77,7 @@ In each $J$th of a year the marginal value of resources grows by this factor, wh
 
 The Hamiltonian method reaches these conditions without the detour through discrete time. It works with a costate variable. Since the costate is the Lagrange multiplier on the budget constraint for capital accumulation (the accumulation equation), it reveals the value of having one more unit of capital: it is $\vk = \VFuncCts'(\kNrm)$. The current-value Hamiltonian is the payoff plus the costate times the right-hand side of the accumulation equation,
 \begin{equation}
-  \Ham(\kNrm,\cNrm,\vk) = \uFunc(\cNrm) + (\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm)\vk , \label{eq:hamilt}
+  \Ham(\kNrm,\cNrm,\vk) = \uFunc(\cNrm) + (\prodFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm)\vk , \label{eq:hamilt}
 \end{equation}
 which is the utility of this instant's consumption plus this instant's addition to capital, valued at $\vk$: like the maximand of the Bellman equation, it weighs what consumption yields now against the value of what saving leaves for later, and \hyperref[eq:HVD-hjb]{the HJB equation} makes the parallel exact. Here $\kNrm$ is the state variable and $\cNrm$ is the control variable. (``Current-value'' means that $\vk$ is measured in utility at date $t$, not discounted to date 0.) An optimal path satisfies four conditions:
 \begin{itemize}
@@ -90,9 +90,9 @@ Here $\partial\Ham/\partial\cNrm = \uFunc^{\prime}(\cNrm)-\vk$, so optimization 
 \begin{equation}
   \uFunc^{\prime}(\cNrm) = \vk = \VFuncCts'(\kNrm) , \label{eq:uceqvk}
 \end{equation}
-and $\partial\Ham/\partial\kNrm = \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))$, so the costate equation is
+and $\partial\Ham/\partial\kNrm = \vk(\prodFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))$, so the costate equation is
 \begin{equation}\begin{gathered}\begin{aligned}
-        \dot{\vk} & =  \discRte\vk - \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))
+        \dot{\vk} & =  \discRte\vk - \vk(\prodFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))
 \\      \dot{\vk}/\vk & =  \discRte-(\rfree-\PopnGroRte) , \label{eq:lamgrow}
 \end{aligned}\end{gathered}\end{equation}
 the discrete-time Euler equation taken to continuous time. \hyperref[eq:HVD-TVC]{The transversality condition} has a discrete-time counterpart too. Other problems with one state variable and one control are solved the same way, each with its own payoff, accumulation equation and discount rate; \href{https://intertemporal-choice.github.io/content/growth/ramseycasskoopmans/}{the RCK chapter} does so for the model with productivity growth. \citet{acemogluGrowth}, chapter 7, proves that an optimal path satisfies the four conditions.
@@ -129,7 +129,7 @@ The Bellman equation can be taken to continuous time too. As the period shrinks,
 \end{equation*}
 Since $e^{-\discRte/J} \approx 1-\discRte/J$ and $\VFuncCts(\kNrm+\dot{\kNrm}/J) \approx \VFuncCts(\kNrm)+\VFuncCts'(\kNrm)\dot{\kNrm}/J$, subtracting $\VFuncCts(\kNrm)$ from both sides, multiplying by $J$ and letting $J \rightarrow \infty$ leaves the Hamilton-Jacobi-Bellman (HJB) equation:
 \begin{equation}
-  \discRte \VFuncCts(\kNrm) = \max_{\cNrm} \{\uFunc(\cNrm) + \VFuncCts'(\kNrm)(\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm)\} = \max_{\cNrm} \Ham(\kNrm,\cNrm,\VFuncCts'(\kNrm)) . \label{eq:HVD-hjb}
+  \discRte \VFuncCts(\kNrm) = \max_{\cNrm} \{\uFunc(\cNrm) + \VFuncCts'(\kNrm)(\prodFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm)\} = \max_{\cNrm} \Ham(\kNrm,\cNrm,\VFuncCts'(\kNrm)) . \label{eq:HVD-hjb}
 \end{equation}
 Its maximand is the current-value Hamiltonian with the costate set to $\vk = \VFuncCts'(\kNrm)$, hence the ``Hamilton'' in its name. The optimization condition and the costate equation follow from the HJB equation by the two steps that gave the discrete-time conditions from the Bellman equation. Its first-order condition is \hyperref[eq:uceqvk]{the condition for optimal consumption}; and differentiating the HJB equation with respect to $\kNrm$, by the envelope theorem, gives $\discRte \VFuncCts'(\kNrm) = \VFuncCts''(\kNrm)\dot{\kNrm} + \VFuncCts'(\kNrm)(\rfree-\PopnGroRte)$, which is \hyperref[eq:lamgrow]{the costate equation}, since $\vk = \VFuncCts'(\kNrm)$ changes over time only as $\kNrm$ does, so that $\dot{\vk} = \VFuncCts''(\kNrm)\dot{\kNrm}$. The Hamiltonian's conditions describe the optimal path from one starting point; the HJB equation describes the whole value function at once, which is what many numerical methods solve for. Benjamin Moll's \href{https://benjaminmoll.com/wp-content/uploads/2019/07/Lecture3_2149.pdf}{lecture notes on HJB equations} derive the equation with more care.
 
@@ -147,7 +147,7 @@ Its maximand is the current-value Hamiltonian with the costate set to $\vk = \VF
     \midrule
     Consumption & $\uFunc^{\prime}(\cNrm)=\vk=\VFuncCts'(\kNrm)$ & $\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})$ \\
     Euler equation & $\dot{\vk}/\vk=\discRte-(\rfree-\PopnGroRte)$ & $\VFunc^{\prime}(\mNrm_{t})=\DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})$ \\
-    Resources & $\dot{\kNrm}=\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm$ & $\kNrm_{t+1}=(\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)$ \\
+    Resources & $\dot{\kNrm}=\prodFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm$ & $\kNrm_{t+1}=(\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)$ \\
     Transversality & $\lim_{t\rightarrow\infty}e^{-\discRte t}\vk\kNrm=0$ & $\lim_{t\rightarrow\infty}\DiscFac^{t}\uFunc^{\prime}(\cNrm_{t})\kNrm_{t}=0$ \\
     Consumption growth & $\dot{\cNrm}/\cNrm=\CRRA^{-1}(\rfree-\PopnGroRte-\discRte)$ & $\cNrm_{t+1}/\cNrm_{t}=(\DiscFac\Rfree_{t+1})^{1/\CRRA}$ \\
     \bottomrule
